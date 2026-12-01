@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوت تحدي نسك - تنزيل</title>
+<meta name="theme-color" content="#0b5d3b">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#0b5d3b;background:linear-gradient(160deg,#0b5d3b 0%,#127a50 55%,#c9a24a 140%);min-height:100vh;color:#183a2c;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:28px;max-width:440px;width:100%;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
+.logo{width:88px;height:88px;border-radius:22px;background:#0b5d3b;color:#f3d98b;font-size:46px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 20px rgba(11,93,59,.35)}
+h1{margin:6px 0 4px;font-size:26px}
+.sub{color:#5b6f66;font-size:15px;margin:0 0 6px}
+.ver{display:inline-block;background:#e8f4ee;color:#0b5d3b;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin:10px 0 18px}
+.btn{display:block;background:#0b5d3b;color:#fff;text-decoration:none;font-size:22px;font-weight:700;padding:18px 10px;border-radius:18px;box-shadow:0 8px 18px rgba(11,93,59,.35)}
+.btn:active{transform:scale(.98)}
+.size{color:#6b7c74;font-size:13px;margin:8px 0 18px}
+.count{background:#fbf5e3;color:#7a5b10;border-radius:14px;padding:10px;font-size:15px;margin-bottom:18px}
+.steps{text-align:right;background:#f5f8f6;border-radius:18px;padding:14px 18px;margin:0}
+.steps h2{font-size:16px;margin:0 0 8px}
+.steps ol{margin:0;padding:0 18px 0 0;line-height:1.9;font-size:15px}
+.note{color:#8a958f;font-size:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">&#9889;</div>
+  <h1>بوت تحدي نسك</h1>
+  <p class="sub">بيحل أسئلة السيرة النبوية في تطبيق نسك لوحده</p>
+  <div class="ver" id="ver">آخر نسخة</div>
+  <a class="btn" id="dl" href="https://github.com/faressaber2/nusuk-bot/releases/download/latest/nusuk-installer.apk">تنزيل البوت</a>
+  <div class="size" id="size">ملف أندرويد (APK)</div>
+  <div class="count" id="count" style="display:none"></div>
+  <div class="steps">
+    <h2>التثبيت في 3 خطوات</h2>
+    <ol>
+      <li>اضغط «تنزيل البوت» وافتح الملف بعد ما ينزل.</li>
+      <li>لو الموبايل سأل، اسمح بالتثبيت من المتصفح وكمّل.</li>
+      <li>افتح التطبيق وفعّل «إمكانية الوصول» للبوت (التطبيق هيوريك الخطوات حسب موبايلك).</li>
+    </ol>
+  </div>
+  <div class="note">الرابط بيشاور دايمًا على آخر نسخة.</div>
+</div>
+<script>
+(function(){
+  var repo="faressaber2/nusuk-bot";
+  function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+  fetch("https://raw.githubusercontent.com/"+repo+"/latest/app/build.gradle.kts",{cache:"no-store"})
+    .then(function(r){return r.text()}).then(function(t){
+      var m=t.match(/versionName\s*=\s*"([^"]+)"/);
+      if(m){document.getElementById("ver").textContent="النسخة "+ar(m[1])}
+    }).catch(function(){});
+  fetch("https://api.github.com/repos/"+repo+"/releases/tags/latest",{cache:"no-store"})
+    .then(function(r){return r.json()}).then(function(j){
+      var a=(j.assets||[]).filter(function(x){return x.name==="nusuk-installer.apk"})[0];
+      if(!a)return;
+      document.getElementById("size").textContent="ملف أندرويد (APK) · "+ar((a.size/1048576).toFixed(1))+" ميجا";
+      var c=document.getElementById("count");
+      if(location.hash!=="#stats")return;
+      c.style.display="block";
+      c.textContent="نزّله "+ar(a.download_count)+" مرة (النسخة الحالية)";
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>
