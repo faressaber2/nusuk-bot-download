@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إحصائيات بوت تحدي نسك</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;background:#0b5d3b;background:linear-gradient(160deg,#0b5d3b 0%,#127a50 55%,#c9a24a 140%);min-height:100vh;color:#183a2b;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:28px;max-width:440px;width:100%;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
+h1{margin:0 0 6px;font-size:24px}
+.big{font-size:64px;font-weight:800;color:#0b5d3b;margin:14px 0 2px}
+.lbl{color:#5b6f66;font-size:15px;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;background:#f5f8f6;border-radius:14px;padding:12px 16px;margin:8px 0;font-size:16px}
+.row b{color:#0b5d3b}
+.note{color:#8a958f;font-size:12px;margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>إحصائيات تنزيل البوت</h1>
+  <div class="big" id="total">...</div>
+  <div class="lbl">إجمالي التنزيلات من بعد التصفير</div>
+  <div class="row"><span>الإنستولر</span><b id="inst">...</b></div>
+  <div class="row"><span>ملف البوت</span><b id="bot">...</b></div>
+  <div class="row"><span>آخر تحديث</span><b id="upd">...</b></div>
+  <div class="note">الأرقام من GitHub مباشرة كل ما تفتح الصفحة. بتعدّ التنزيلات مش الأشخاص. مفيش أي بيانات شخصية.</div>
+</div>
+<script>
+(function(){
+  function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+  function dlt(c,p){return c>=p?c-p:c}
+  Promise.all([
+    fetch("https://api.github.com/repos/faressaber2/nusuk-bot/releases?per_page=100",{cache:"no-store"}).then(function(r){return r.json()}),
+    fetch("stats.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()})
+  ]).then(function(x){
+    var rels=x[0],s=x[1],inst=0,bot=0,old=0;
+    rels.forEach(function(r){(r.assets||[]).forEach(function(a){
+      var c=a.download_count||0;
+      if(r.tag_name==="latest"&&a.name==="nusuk-installer.apk")inst=c;
+      else if(r.tag_name==="latest"&&a.name==="nusuk-bot.apk")bot=c;
+      else old+=c;
+    })});
+    var i=s.installer_total+dlt(inst,s.last_installer);
+    var b=s.bot_total+dlt(bot,s.last_bot);
+    var o=s.old_total+Math.max(0,old-s.last_old);
+    document.getElementById("total").textContent=ar(i+b+o);
+    document.getElementById("inst").textContent=ar(i);
+    document.getElementById("bot").textContent=ar(b+o);
+    document.getElementById("upd").textContent=new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+  }).catch(function(){document.getElementById("total").textContent="خطأ"});
+})();
+</script>
+</body>
+</html>
