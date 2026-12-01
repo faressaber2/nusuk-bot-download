@@ -57,9 +57,8 @@ h1{margin:6px 0 4px;font-size:26px}
       if(!a)return;
       document.getElementById("size").textContent="ملف أندرويد (APK) · "+ar((a.size/1048576).toFixed(1))+" ميجا";
       var c=document.getElementById("count");
-      if(location.hash!=="#stats")return;
       c.style.display="block";
-      c.textContent="نزّله "+ar(a.download_count)+" مرة (النسخة الحالية)";
+      c.textContent="نزّله "+ar(a.download_count)+" مرة (آخر نسخة)";
     }).catch(function(){});
 })();
 </script>
